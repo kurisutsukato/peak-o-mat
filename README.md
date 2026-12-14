@@ -25,7 +25,7 @@ On ubuntu/mint base linux distributions install the venv and wxpython packages:
 
 create a virtual environment in the peak-o-mat folder
 
-     python3 -m venv .venv
+     python3 -m venv .venv --system-site-packages
      . .venv/bin/activate
 
 and install the necessary packages 
