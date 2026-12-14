@@ -26,6 +26,8 @@ class Log(object):
 
 log = Log()
 
+import logging
+logger = logging.getLogger('pom')
 
 class PolyPoints:
     dataspace = 'user'
@@ -812,7 +814,7 @@ class PlotCanvas(misc_ui.WithMessage, wx.Panel):
         dc.DrawBitmap(self._buffer, 0, 0)
         if 'wxMac' not in wx.PlatformInfo:
             dc = wx.GCDC(dc)
-        self._draw_overlay(dc)
+        #self._draw_overlay(dc)
 
     def OnSize(self, evt):
         w, h = self.canvas.GetClientSize()
@@ -899,8 +901,11 @@ class PlotCanvas(misc_ui.WithMessage, wx.Panel):
     def _Draw(self, graphics, xAxis=None, yAxis=None):
         # print(time.time(), '_draw')
         # log.print('draw')
+
         if self._buffer is not None:
             dc = wx.BufferedDC(wx.ClientDC(self.canvas), self._buffer)
+            #dc = wx.MemoryDC()
+            #dc.SelectObject(self._buffer)
             if 'wxMac' not in wx.PlatformInfo:
                 dc = wx.GCDC(dc)
 
@@ -1007,20 +1012,22 @@ class PlotCanvas(misc_ui.WithMessage, wx.Panel):
             # remove the clipping region
             dc.DestroyClippingRegion()
 
-            if self.state.eq('handle'):
-                dc = wx.BufferedDC(wx.ClientDC(self.canvas))
-                if 'wxMac' not in wx.PlatformInfo:
-                    dc = wx.GCDC(dc)
-                dc.DrawBitmap(self._buffer, 0, 0)
-                self._drawHandles(dc)
-            if self.state.eq('xmarker'):
-                dc = wx.BufferedDC(wx.ClientDC(self.canvas))
-                if 'wxMac' not in wx.PlatformInfo:
-                    dc = wx.GCDC(dc)
-                dc.DrawBitmap(self._buffer, 0, 0)
-                self._drawXMarker(dc)
+            if True:
+                if self.state.eq('handle'):
+                    dc = wx.BufferedDC(wx.ClientDC(self.canvas))
+                    if 'wxMac' not in wx.PlatformInfo:
+                        dc = wx.GCDC(dc)
+                    dc.DrawBitmap(self._buffer, 0, 0)
+                    self._drawHandles(dc)
+                if self.state.eq('xmarker'):
+                    dc = wx.BufferedDC(wx.ClientDC(self.canvas))
+                    if 'wxMac' not in wx.PlatformInfo:
+                        dc = wx.GCDC(dc)
+                    dc.DrawBitmap(self._buffer, 0, 0)
+                    self._drawXMarker(dc)
 
             self._adjustScrollbars()
+            self.canvas.Refresh(False)
             return True
         return False
 

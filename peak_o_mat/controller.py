@@ -690,6 +690,7 @@ class Controller(object):
             self._selection = Selection((plot, ds))
         plot_sel = self.project[plot]
         dataset_sel = [self.project[plot][s] for s in ds]
+
         wx.CallAfter(pub.sendMessage, (self.view.instid, 'selection', 'changed'),
                      plot=plot_sel, dataset=dataset_sel)
         self.update_plot()
@@ -697,7 +698,7 @@ class Controller(object):
     selection = property(_get_selection, _set_selection, doc="the current tree selection")
 
     def update_plot(self, *args, **kwargs):
-        #print('update plot')
+        print('update plot')
         if not self._updating:
             self.view.Bind(wx.EVT_IDLE, lambda x: self._update(x, *args, **kwargs))
             self._updating = True
@@ -708,6 +709,7 @@ class Controller(object):
     def _update(self, evt, *args, **kwargs):
         self._updating = False
         self.view.Unbind(wx.EVT_IDLE)
+
         self.plot(*args, **kwargs)
         pub.sendMessage((self.view.instid, 'setattrchanged'))
 
@@ -966,6 +968,7 @@ class Controller(object):
         if floating is not None:
             lines.append(
                 plotcanvas.Line([floating.x, floating.y], colour=wx.Colour(0, 0, 255, 130), width=1, skipbb=True))
+
         if self.selection is not None:
             plot, sel = self.selection
             for sig, ds in enumerate(self.project[plot]):
@@ -1026,6 +1029,7 @@ class Controller(object):
                     else:
                         skip = 1
                     lines.append(Line(ds.xy[:, ::skip], colour='black'))
+
             xr, yr = self.project[plot].rng
         for ptype, spec in self._modules.get_plot_objects():
             lines.append(getattr(plotcanvas, ptype)([spec.x, spec.y], colour=wx.Colour(0, 0, 250, 180), width=2))

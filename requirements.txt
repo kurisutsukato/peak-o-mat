@@ -1,8 +1,5 @@
-wxpython
 numpy
 scipy
 matplotlib
 Pillow
 PyPubSub
-setuptools
-pyinstaller

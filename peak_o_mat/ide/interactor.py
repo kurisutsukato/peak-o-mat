@@ -17,10 +17,10 @@ class Interactor:
         self.controller = controller
         self.view = view
 
-        self.fsw = wx.FileSystemWatcher()
-        self.fsw.SetOwner(self.view)
-        if controller.script_path is not None:
-            self.fsw.Add(controller.script_path)
+        #self.fsw = wx.FileSystemWatcher()
+        #self.fsw.SetOwner(self.view)
+        #if controller.script_path is not None:
+        #    self.fsw.Add(controller.script_path)
 
         #self.view.Bind(wx.EVT_FSWATCHER, self.OnWatch)
         self.view.Bind(wx.EVT_TIMER, self.OnWatch)
